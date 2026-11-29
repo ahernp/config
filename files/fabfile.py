@@ -12,13 +12,9 @@ def rsync(context, source, dest):
     """Copy files from source to destination.."""
     source += "/"
     command = (
-        "rsync -auv --exclude '*.pyc' --stats --modify-window=1 %s %s | grep 'files transferred'"
-        % (
-            source,
-            dest,
-        )
+        f"rsync -auv --exclude '*.pyc' --stats --modify-window=1 {source} {dest} | grep 'files transferred'"
     )
-    print("Running '%s'" % (command))
+    print(f"Running '{command}'")
     context.run(command)
 
 
@@ -35,20 +31,20 @@ def backup(local):
 
     work_dir_found = False
     for disk in ["Kingston", "SANDISK", "External HD"]:
-        if os.path.exists("/media/%s/%s/work" % (current_userid, disk)):
+        if os.path.exists(f"/media/{current_userid}/{disk}/work"):
             work_dir_found = True
             rsync(
                 local,
                 "~/Documents",
-                '"/media/%s/%s/Documents"' % (current_userid, disk),
+                f'"/media/{current_userid}/{disk}/Documents"',
             )
             rsync(
-                local, "~/Desktop/work", '"/media/%s/%s/work"' % (current_userid, disk)
+                local, "~/Desktop/work", f'"/media/{current_userid}/{disk}/work"'
             )
             rsync(
                 local,
                 "~/.password-store",
-                '"/media/%s/%s/password-store"' % (current_userid, disk),
+                f'"/media/{current_userid}/{disk}/password-store"',
             )
             break
     if not work_dir_found:
@@ -67,8 +63,8 @@ def full_backup(local):
     for directory in ["Documents", "ebooks", "Music", "Pictures"]:
         rsync(
             local,
-            "~/%s" % directory,
-            r"/media/ahernp/Iomega\ HDD/archive/%s" % directory,
+            f"~/{directory}",
+            rf"/media/ahernp/Iomega\ HDD/archive/{directory}",
         )
 
 
