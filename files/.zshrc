@@ -29,8 +29,8 @@ alias cat="batcat --theme=Nord"
 alias backup="cd ~;fab backup;cd -"
 alias cal="ncal -byM"
 alias fzf='fzf --preview "batcat --color=always --style=numbers --line-range=:500 {}"'
-alias dev="cd ~/code/pmcm;source venv/bin/activate"
-alias run="cd ~/code/pmcm;source venv/bin/activate;python server.py --port 7714"
+alias dev="cd ~/code/pswg;source venv/bin/activate"
+alias run="cd ~/code/pswg;source venv/bin/activate;cd site;python -m http.server 8011"
 alias y="yazi"
 alias genpass="tr -dc 'A-Za-z0-9!#$%&()*+,-./:;<=>?@[\]^_{|}~' </dev/urandom | head -c 30 ; echo"
 
@@ -67,3 +67,5 @@ bindkey '^[OB' history-beginning-search-forward
 
 # Set helix as default editor
 export EDITOR=hx
+
+. "$HOME/.local/bin/env"
