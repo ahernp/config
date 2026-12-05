@@ -29,10 +29,9 @@ alias cat="batcat --theme=Nord"
 alias backup="cd ~;fab backup;cd -"
 alias cal="ncal -byM"
 alias fzf='fzf --preview "batcat --color=always --style=numbers --line-range=:500 {}"'
-alias dev="cd ~/code/pswg/src"
-alias gen="cd ~/code/pswg/src;uv run generate_html.py"
-alias poll="cd ~/code/pswg/src;time uv run poll_feeds.py"
-alias run="cd ~/code/pswg/site;uv run python -m http.server 8011"
+alias gen="cd ~/code/pswg;uv run --directory src generate"
+alias poll="cd ~/code/pswg;time uv run --directory src poll"
+alias run="cd ~/code/pswg;uv run --directory site python -m http.server 8012"
 alias y="yazi"
 alias genpass="tr -dc 'A-Za-z0-9!#$%&()*+,-./:;<=>?@[\]^_{|}~' </dev/urandom | head -c 30 ; echo"
 
