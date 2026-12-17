@@ -88,10 +88,8 @@ def setup_dot_ssh():
 
 
 def add_fastfetch_config():
-    print("Add configuration file for fastfetch:")
-    run(
-        f"ln -s {CURR_DIR}/files/fastfetch/config.jsonc {HOME_DIR}/.local/fastfetch/config.jsonc"
-    )
+    print("Add configuration for fastfetch:")
+    run(f"ln -s {CURR_DIR}/files/fastfetch {HOME_DIR}/.config/fastfetch")
 
 
 def add_home_configs():
