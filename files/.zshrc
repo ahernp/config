@@ -31,6 +31,7 @@ alias cal="ncal -byM"
 alias fzf='fzf --preview "batcat --color=always --style=numbers --line-range=:500 {}"'
 alias gen="cd ~/code/pswg;uv run generate"
 alias poll="cd ~/code/pswg;time uv run poll"
+alias test="cd ~/code/pswg;time uv run -m pswg.tests"
 alias run="cd ~/code/pswg;uv run --directory site python -m http.server 8012"
 alias y="yazi"
 alias genpass="tr -dc 'A-Za-z0-9!#$%&()*+,-./:;<=>?@[\]^_{|}~' </dev/urandom | head -c 30 ; echo"
