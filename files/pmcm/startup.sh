@@ -1,3 +1,3 @@
 #!/bin/env bash
 cd "/home/ahernp/code/pmcm" || exit
-/home/ahernp/.local/bin/uv run python -m pmcm.server -p 7713
+/home/ahernp/.local/bin/uv run -m pmcm.server -p 7713
